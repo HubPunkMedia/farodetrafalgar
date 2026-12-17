@@ -81,12 +81,13 @@ img {
 }
 
 .masthead-brand {
-  padding: 1.75rem 1.25rem 1rem;
+  padding: 1.75rem 0 1rem;
   text-align: center;
 }
 
 .motivo {
   margin: 0 0 0.6rem;
+  padding: 0 1.25rem;
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 700;
@@ -98,47 +99,46 @@ img {
 .wordmark {
   display: inline-block;
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 6.5vw, 4rem);
+  font-size: clamp(1.7rem, 7vw, 5.2rem);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
   color: var(--tinta);
 }
 
-.brand-grid {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  gap: 1.25rem;
+.brand-hero {
+  position: relative;
+}
+
+.brand-hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--papel) 94%, transparent) 55%);
 }
 
 .brand-art {
   display: block;
   width: 100%;
-  max-width: 380px;
-  padding: 4px;
-  border: 1px solid var(--tenue);
-  background: var(--papel);
-  aspect-ratio: 3 / 2;
+  height: clamp(240px, 40vw, 520px);
   object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .brand-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2.5rem 1.25rem 1.1rem;
   text-align: center;
 }
 
-@media (min-width: 900px) {
-  .brand-grid {
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-    gap: 2.5rem;
-  }
-}
-
-@media (max-width: 899px) {
-  .brand-art {
-    aspect-ratio: 16 / 9;
-    object-position: 25% 45%;
-  }
+.brand-text .tagline {
+  margin: 0;
 }
 
 .tagline {
