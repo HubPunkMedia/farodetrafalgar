@@ -98,11 +98,47 @@ img {
 .wordmark {
   display: inline-block;
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 7.5vw, 4.5rem);
+  font-size: clamp(1.6rem, 6.5vw, 4rem);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
   color: var(--tinta);
+}
+
+.brand-grid {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.brand-art {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  padding: 4px;
+  border: 1px solid var(--tenue);
+  background: var(--papel);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.brand-text {
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .brand-grid {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .brand-art {
+    aspect-ratio: 16 / 9;
+    object-position: 25% 45%;
+  }
 }
 
 .tagline {

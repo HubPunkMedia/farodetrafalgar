@@ -30,8 +30,19 @@ const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(
   </div>
   <div class="masthead-brand">
     {cabecera.motivo && <p class="motivo">{UI.specialHeader} · {cabecera.motivo}</p>}
-    <a class="wordmark" href="/">{SITE_NAME}</a>
-    <p class="tagline">{SITE_TAGLINE}</p>
+    <div class="brand-grid">
+      <img
+        class="brand-art"
+        src="/brand/faro-og.jpg"
+        alt="Ilustración del faro de Trafalgar al atardecer sobre el acantilado"
+        width="1536"
+        height="1024"
+      />
+      <div class="brand-text">
+        <a class="wordmark" href="/">{SITE_NAME}</a>
+        <p class="tagline">{SITE_TAGLINE}</p>
+      </div>
+    </div>
     <Ornamento id={cabecera.tema.ornamento} color={cabecera.tema.acento} papel={cabecera.tema.papel} />
   </div>
   <nav class="secciones" aria-label="Secciones">
