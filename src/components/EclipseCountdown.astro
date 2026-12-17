@@ -1,0 +1,59 @@
+---
+import { ECLIPSE_DIA, ECLIPSE_TARGET } from '../lib/eclipse';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const restante = Math.max(0, new Date(ECLIPSE_TARGET).valueOf() - Date.now());
+const dias = Math.floor(restante / 86400000);
+const horas = Math.floor((restante % 86400000) / 3600000);
+const minutos = Math.floor((restante % 3600000) / 60000);
+const segundos = Math.floor((restante % 60000) / 1000);
+---
+
+<a class="eclipse-card" href="/eclipse/" data-target={ECLIPSE_TARGET}>
+  <p class="kicker">Eclipse total · {ECLIPSE_DIA}</p>
+  <h2>La Janda, dentro de la franja de totalidad</h2>
+  <p class="eclipse-when">
+    La totalidad empieza hacia las 10:44, hora peninsular, y dura hasta 4 min 26 s en Zahara de los Atunes.
+  </p>
+  <div class="eclipse-clock" role="timer" aria-label="Tiempo que falta para la totalidad">
+    <span class="unit"><b data-u="d">{dias}</b><i>días</i></span>
+    <span class="unit"><b data-u="h">{pad(horas)}</b><i>horas</i></span>
+    <span class="unit"><b data-u="m">{pad(minutos)}</b><i>min</i></span>
+    <span class="unit"><b data-u="s">{pad(segundos)}</b><i>seg</i></span>
+  </div>
+  <p class="eclipse-now">La totalidad ya ha llegado. Mira al Sol solo mientras dure.</p>
+  <p class="eclipse-cta">Ver horarios por pueblo →</p>
+</a>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  for (const card of document.querySelectorAll<HTMLElement>('.eclipse-card')) {
+    const target = new Date(card.dataset.target ?? '').valueOf();
+    const digitos = {
+      d: card.querySelector<HTMLElement>('[data-u="d"]'),
+      h: card.querySelector<HTMLElement>('[data-u="h"]'),
+      m: card.querySelector<HTMLElement>('[data-u="m"]'),
+      s: card.querySelector<HTMLElement>('[data-u="s"]'),
+    };
+
+    const actualizar = () => {
+      const restante = target - Date.now();
+      if (restante <= 0) {
+        card.classList.add('is-now');
+        return false;
+      }
+      if (digitos.d) digitos.d.textContent = String(Math.floor(restante / 86400000));
+      if (digitos.h) digitos.h.textContent = pad(Math.floor((restante % 86400000) / 3600000));
+      if (digitos.m) digitos.m.textContent = pad(Math.floor((restante % 3600000) / 60000));
+      if (digitos.s) digitos.s.textContent = pad(Math.floor((restante % 60000) / 1000));
+      return true;
+    };
+
+    if (actualizar()) {
+      const intervalo = setInterval(() => {
+        if (!actualizar()) clearInterval(intervalo);
+      }, 1000);
+    }
+  }
+</script>

@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import EclipseCountdown from '../../components/EclipseCountdown.astro';
+import { CIRCUNSTANCIAS, ECLIPSE_DIA, FUENTES, HUBPUNK } from '../../lib/eclipse';
+---
+
+<Base
+  title={`El eclipse total del 2 de agosto de 2027 en La Janda · Faro de Trafalgar`}
+  description="Horarios de la totalidad por pueblo, cómo verlo con seguridad y guía del eclipse total del 2 de agosto de 2027 en la comarca de La Janda."
+  path="/eclipse/"
+  ogImage="/images/eclipse-trafalgar.jpg"
+>
+  <article class="article">
+    <p class="kicker">Especial</p>
+    <h1>El eclipse total del {ECLIPSE_DIA} en La Janda</h1>
+    <p class="dek">
+      La sombra de la Luna cruzará la comarca a media mañana. Dentro de la franja, el Sol se apagará durante más de
+      cuatro minutos en la costa.
+    </p>
+
+    <figure class="article-hero">
+      <img
+        src="/images/eclipse-trafalgar.jpg"
+        alt="Grabado del faro de Trafalgar con el Sol tapado por completo por la Luna y la corona solar sobre el mar"
+        width="1536"
+        height="1024"
+        loading="eager"
+      />
+      <figcaption>Ilustración de Faro de Trafalgar.</figcaption>
+    </figure>
+
+    <EclipseCountdown />
+
+    <div class="article-body">
+      <p>
+        El {ECLIPSE_DIA}, a media mañana, la Luna tapará por completo el disco solar sobre la provincia de Cádiz. La
+        franja de totalidad —la banda donde el eclipse es total y no parcial— entra desde el Atlántico y cubre de lleno
+        la comarca de La Janda: Vejer, Conil, Barbate, Zahara, Medina Sidonia y Benalup quedan dentro. En la costa la
+        oscuridad durará más que en la capital, donde se quedará en 2 min 52 s.
+      </p>
+
+      <h2>Horarios por localidad</h2>
+      <p>
+        La fase parcial empieza hacia las 09:40 y termina hacia las 12:00 en toda la comarca. La totalidad, en cambio,
+        depende del punto: cuanto más cerca de la línea central de la franja, más segundos de oscuridad.
+      </p>
+
+      <div class="table-wrap">
+        <table class="eclipse-table">
+          <thead>
+            <tr>
+              <th scope="col">Localidad</th>
+              <th scope="col">Eclipse parcial</th>
+              <th scope="col">Totalidad</th>
+              <th scope="col">Duración</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              CIRCUNSTANCIAS.map((c) => (
+                <tr>
+                  <th scope="row">{c.lugar}</th>
+                  <td data-label="Eclipse parcial">{c.parcial}</td>
+                  <td data-label="Totalidad">{c.totalidad}</td>
+                  <td data-label="Duración">{c.duracion}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="eclipse-note">
+        Horarios en hora peninsular, redondeados al minuto. Cálculo propio con efemérides, contrastado con los datos de
+        timeanddate para Cádiz; el margen es de unos segundos.
+      </p>
+
+      <h2>Cómo verlo</h2>
+      <ul>
+        <li>
+          Gafas con filtro ISO 12312-2 durante toda la fase parcial. Solo se pueden quitar mientras dure la totalidad,
+          y ni un segundo antes ni después.
+        </li>
+        <li>
+          Nada de prismáticos, telescopios ni cámaras sin filtro solar delante: multiplican la radiación y dañan la
+          vista y el sensor.
+        </li>
+        <li>
+          El Sol estará a unos 37° de altura, hacia el este-sureste. Busca un sitio con el horizonte despejado en esa
+          dirección.
+        </li>
+        <li>La meteorología manda: consulta la previsión de la AEMET la víspera y ten un plan B tierra adentro.</li>
+        <li>Llega con tiempo y cuenta con que habrá desplazamientos y gente mirando al cielo.</li>
+      </ul>
+
+      <h2>La guía completa, en HubPunk</h2>
+      <p>El especial de HubPunk reúne el contexto astronómico y las guías prácticas:</p>
+      <ul class="eclipse-links">
+        {
+          HUBPUNK.articulos.map((a) => (
+            <li>
+              <a href={a.url}>{a.titulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={HUBPUNK.especial}>Ver el especial completo del eclipse →</a></p>
+    </div>
+
+    <div class="sources">
+      <h2>Fuentes</h2>
+      <ol>
+        {
+          FUENTES.map((f) => (
+            <li>
+              <a href={f.url}>{f.titulo}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </article>
+</Base>
