@@ -16,6 +16,9 @@ const grid = rest.slice(0, 12);
   path="/"
   edicionFecha={lead?.data.pubDate}
 >
+  <Fragment slot="esquina">
+    <EclipseCountdown compacto oscuro />
+  </Fragment>
   <h1 class="kicker">{UI.latest}</h1>
   {
     lead ? (
@@ -36,5 +39,4 @@ const grid = rest.slice(0, 12);
       <p class="empty">{UI.emptyState}</p>
     )
   }
-  <EclipseCountdown oscuro />
 </Base>

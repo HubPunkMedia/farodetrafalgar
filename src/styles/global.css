@@ -624,13 +624,17 @@ img {
 }
 
 /* Eclipse en portada: tarjeta oscura al estilo HubPunk */
-.eclipse-card--oscuro {
+.eclipse-card--oscuro,
+.eclipse-card--compacto {
   --ec-panel: #10101c;
   --ec-linea: #1e2436;
   --ec-texto: #e8ecf4;
   --ec-apagado: #9aa3b5;
   --ec-cian: #00e5ff;
   --ec-magenta: #ff2ec4;
+}
+
+.eclipse-card--oscuro {
   position: relative;
   overflow: hidden;
   padding: 1.75rem 1.5rem;
@@ -692,4 +696,57 @@ img {
 
 .eclipse-card--oscuro .eclipse-cta {
   color: var(--ec-cian);
+}
+
+/* Eclipse en la esquina superior derecha de la portada */
+.eclipse-card--compacto {
+  position: absolute;
+  top: 0.75rem;
+  right: max(1rem, calc(50% - 524px));
+  z-index: 2;
+  width: 11rem;
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  background: var(--ec-panel);
+  box-shadow: 0 6px 24px rgba(10, 10, 18, 0.35);
+}
+
+.eclipse-card--compacto::before {
+  content: none;
+}
+
+.eclipse-card--compacto .kicker {
+  margin-bottom: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.eclipse-card--compacto .eclipse-clock {
+  gap: 0.25rem;
+  max-width: none;
+  margin-bottom: 0.45rem;
+}
+
+.eclipse-card--compacto .eclipse-clock .unit {
+  min-width: 0;
+}
+
+.eclipse-card--compacto .eclipse-clock b {
+  font-size: 1.05rem;
+}
+
+.eclipse-card--compacto .eclipse-clock i {
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.eclipse-card--compacto .eclipse-now {
+  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.eclipse-card--compacto .eclipse-cta {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
 }

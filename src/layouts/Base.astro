@@ -25,7 +25,9 @@ const variables = `--papel:${tema.papel};--tinta:${tema.tinta};--acento:${tema.a
   <BaseHead title={title} description={description} path={path} ogImage={ogImage} />
   <body>
     <a class="skip" href="#contenido">{UI.skip}</a>
-    <Masthead cabecera={cabecera} currentSection={currentSection} edicionFecha={edicionFecha} />
+    <Masthead cabecera={cabecera} currentSection={currentSection} edicionFecha={edicionFecha}>
+      <slot name="esquina" slot="esquina" />
+    </Masthead>
     <main id="contenido" class="wrap main">
       <slot />
     </main>

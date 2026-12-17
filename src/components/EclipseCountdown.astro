@@ -3,9 +3,10 @@ import { ECLIPSE_DIA, ECLIPSE_TARGET } from '../lib/eclipse';
 
 interface Props {
   oscuro?: boolean;
+  compacto?: boolean;
 }
 
-const { oscuro = false } = Astro.props;
+const { oscuro = false, compacto = false } = Astro.props;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const restante = Math.max(0, new Date(ECLIPSE_TARGET).valueOf() - Date.now());
@@ -15,12 +16,20 @@ const minutos = Math.floor((restante % 3600000) / 60000);
 const segundos = Math.floor((restante % 60000) / 1000);
 ---
 
-<a class:list={['eclipse-card', { 'eclipse-card--oscuro': oscuro }]} href="/eclipse/" data-target={ECLIPSE_TARGET}>
-  <p class="kicker">Eclipse total · {ECLIPSE_DIA}</p>
-  <h2>La Janda, dentro de la franja de totalidad</h2>
-  <p class="eclipse-when">
-    La totalidad empieza hacia las 10:44, hora peninsular, y dura hasta 4 min 26 s en Zahara de los Atunes.
-  </p>
+<a
+  class:list={['eclipse-card', { 'eclipse-card--oscuro': oscuro, 'eclipse-card--compacto': compacto }]}
+  href="/eclipse/"
+  data-target={ECLIPSE_TARGET}
+>
+  <p class="kicker">{compacto ? 'Eclipse 2027' : `Eclipse total · ${ECLIPSE_DIA}`}</p>
+  {!compacto && <h2>La Janda, dentro de la franja de totalidad</h2>}
+  {
+    !compacto && (
+      <p class="eclipse-when">
+        La totalidad empieza hacia las 10:44, hora peninsular, y dura hasta 4 min 26 s en Zahara de los Atunes.
+      </p>
+    )
+  }
   <div class="eclipse-clock" role="timer" aria-label="Tiempo que falta para la totalidad">
     <span class="unit"><b data-u="d">{dias}</b><i>días</i></span>
     <span class="unit"><b data-u="h">{pad(horas)}</b><i>horas</i></span>
@@ -28,7 +37,7 @@ const segundos = Math.floor((restante % 60000) / 1000);
     <span class="unit"><b data-u="s">{pad(segundos)}</b><i>seg</i></span>
   </div>
   <p class="eclipse-now">La totalidad ya ha llegado. Mira al Sol solo mientras dure.</p>
-  <p class="eclipse-cta">Ver horarios por pueblo →</p>
+  <p class="eclipse-cta">{compacto ? 'Ver horarios →' : 'Ver horarios por pueblo →'}</p>
 </a>
 
 <script>

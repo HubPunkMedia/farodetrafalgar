@@ -42,6 +42,7 @@ const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(
         <a class="wordmark" href="/">{SITE_NAME}</a>
         <p class="tagline">{SITE_TAGLINE}</p>
       </div>
+      <slot name="esquina" />
     </div>
     <Ornamento id={cabecera.tema.ornamento} color={cabecera.tema.acento} papel={cabecera.tema.papel} />
   </div>
