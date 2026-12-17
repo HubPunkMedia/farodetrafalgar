@@ -2,6 +2,12 @@
   "porDefecto": { "tema": "estandar" },
   "eventos": [
     {
+      "desde": "2026-12-10",
+      "hasta": "2026-12-20",
+      "tema": "navidad",
+      "motivo": "Feria de Navidad de Vejer"
+    },
+    {
       "desde": "2026-12-24",
       "hasta": "2026-12-26",
       "tema": "navidad",
