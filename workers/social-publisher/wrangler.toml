@@ -1,0 +1,12 @@
+name = "faro-social"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+kv_namespaces = [{ binding = "SOCIAL_KV", id = "0fbadcc1e3b440d998407d00b3a62c8e" }]
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[vars]
+FB_PAGE_ID = ""
+IG_USER_ID = ""
