@@ -67,6 +67,14 @@ img {
 }
 
 /* Cabecera */
+.masthead {
+  position: relative;
+}
+
+.masthead--con-esquina .masthead-top {
+  padding-right: 12.5rem;
+}
+
 .masthead-top {
   display: flex;
   flex-wrap: wrap;
@@ -701,12 +709,13 @@ img {
 /* Eclipse en la esquina superior derecha de la portada */
 .eclipse-card--compacto {
   position: absolute;
-  top: 0.75rem;
-  right: max(1rem, calc(50% - 524px));
+  top: 0;
+  right: 0;
   z-index: 2;
   width: 11rem;
   margin: 0;
   padding: 0.6rem 0.7rem;
+  border-radius: 0 0 0 6px;
   background: var(--ec-panel);
   box-shadow: 0 6px 24px rgba(10, 10, 18, 0.35);
 }
@@ -749,4 +758,18 @@ img {
 .eclipse-card--compacto .eclipse-cta {
   font-size: 0.55rem;
   letter-spacing: 0.1em;
+}
+
+/* Modo eclipse: la página del especial se oscurece al pulsar el recuadro */
+html[data-modo='eclipse'] {
+  background: #0a0a12;
+}
+
+html[data-modo='eclipse'] body {
+  --papel: #0a0a12;
+  --tinta: #e8ecf4;
+  --acento: #00e5ff;
+  --tenue: #1e2436;
+  --apagado: #9aa3b5;
+  min-height: 100vh;
 }

@@ -23,7 +23,7 @@ const fechaTexto = new Intl.DateTimeFormat('es-ES', {
 const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
 ---
 
-<header class="masthead">
+<header class:list={['masthead', { 'masthead--con-esquina': Astro.slots.has('esquina') }]}>
   <div class="masthead-top">
     <span>{fechaCapitalizada}</span>
     <span>{edicionTexto(edicionFecha)}</span>
@@ -42,10 +42,10 @@ const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(
         <a class="wordmark" href="/">{SITE_NAME}</a>
         <p class="tagline">{SITE_TAGLINE}</p>
       </div>
-      <slot name="esquina" />
     </div>
     <Ornamento id={cabecera.tema.ornamento} color={cabecera.tema.acento} papel={cabecera.tema.papel} />
   </div>
+  <slot name="esquina" />
   <nav class="secciones" aria-label="Secciones">
     {
       SECTIONS.map((s) => (

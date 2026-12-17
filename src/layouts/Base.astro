@@ -12,16 +12,17 @@ interface Props {
   ogImage?: string;
   currentSection?: Section;
   edicionFecha?: Date;
+  oscuro?: boolean;
 }
 
-const { title, description, path, ogImage, currentSection, edicionFecha } = Astro.props;
+const { title, description, path, ogImage, currentSection, edicionFecha, oscuro = false } = Astro.props;
 const cabecera = cabeceraActiva();
 const { tema } = cabecera;
 const variables = `--papel:${tema.papel};--tinta:${tema.tinta};--acento:${tema.acento};--tenue:${tema.tenue}`;
 ---
 
 <!doctype html>
-<html lang="es" data-tema={cabecera.temaId} style={variables}>
+<html lang="es" data-tema={cabecera.temaId} data-modo={oscuro ? 'eclipse' : undefined} style={variables}>
   <BaseHead title={title} description={description} path={path} ogImage={ogImage} />
   <body>
     <a class="skip" href="#contenido">{UI.skip}</a>
