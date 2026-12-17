@@ -485,9 +485,10 @@ img {
 }
 
 .eclipse-clock {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  max-width: 22rem;
   margin-bottom: 1.25rem;
 }
 
@@ -620,4 +621,75 @@ img {
     color: var(--apagado);
     text-align: left;
   }
+}
+
+/* Eclipse en portada: tarjeta oscura al estilo HubPunk */
+.eclipse-card--oscuro {
+  --ec-panel: #10101c;
+  --ec-linea: #1e2436;
+  --ec-texto: #e8ecf4;
+  --ec-apagado: #9aa3b5;
+  --ec-cian: #00e5ff;
+  --ec-magenta: #ff2ec4;
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--ec-linea);
+  border-radius: 6px;
+  background: url('/images/eclipse-trafalgar.jpg') center / cover no-repeat var(--ec-panel);
+  color: var(--ec-texto);
+}
+
+.eclipse-card--oscuro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(10, 10, 18, 0.95) 0%, rgba(10, 10, 18, 0.88) 60%, rgba(10, 10, 18, 0.74) 100%);
+}
+
+.eclipse-card--oscuro > * {
+  position: relative;
+}
+
+.eclipse-card--oscuro:hover,
+.eclipse-card--oscuro:focus-visible {
+  border-color: rgba(0, 229, 255, 0.6);
+  color: var(--ec-texto);
+}
+
+.eclipse-card--oscuro:focus-visible {
+  outline: 2px solid var(--ec-cian);
+  outline-offset: 3px;
+}
+
+.eclipse-card--oscuro .kicker {
+  color: var(--ec-cian);
+}
+
+.eclipse-card--oscuro h2 {
+  color: var(--ec-texto);
+}
+
+.eclipse-card--oscuro .eclipse-when {
+  color: var(--ec-apagado);
+}
+
+.eclipse-card--oscuro .eclipse-clock b {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--ec-cian);
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+.eclipse-card--oscuro .eclipse-clock i {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color: var(--ec-apagado);
+}
+
+.eclipse-card--oscuro .eclipse-now {
+  color: var(--ec-magenta);
+}
+
+.eclipse-card--oscuro .eclipse-cta {
+  color: var(--ec-cian);
 }
