@@ -1,0 +1,42 @@
+---
+import type { OrnamentoId } from '../lib/temas';
+
+interface Props {
+  id: OrnamentoId;
+  color: string;
+  papel: string;
+}
+
+const { id, color, papel } = Astro.props;
+
+const motivos: Record<Exclude<OrnamentoId, 'ninguno'>, { ancho: number; interior: string }> = {
+  olas: {
+    ancho: 40,
+    interior: `<path d="M0 10 Q10 2 20 10 T40 10" fill="none" stroke="${color}" stroke-width="1.5"/>`,
+  },
+  flores: {
+    ancho: 32,
+    interior: `<g fill="${color}"><circle cx="16" cy="4.6" r="2"/><circle cx="19.1" cy="6.9" r="2"/><circle cx="17.9" cy="10.6" r="2"/><circle cx="14.1" cy="10.6" r="2"/><circle cx="12.9" cy="6.9" r="2"/></g><circle cx="16" cy="8" r="1.5" fill="${papel}"/>`,
+  },
+  banderines: {
+    ancho: 24,
+    interior: `<path d="M0 1 H24" stroke="${color}" stroke-width="1"/><path d="M5 1 H19 L12 13 Z" fill="${color}"/>`,
+  },
+  farolillos: {
+    ancho: 28,
+    interior: `<path d="M0 1 H28" stroke="${color}" stroke-width="1"/><path d="M14 1 V4" stroke="${color}" stroke-width="1"/><rect x="11.5" y="3" width="5" height="1.6" fill="${color}"/><circle cx="14" cy="9.5" r="4.6" fill="${color}"/>`,
+  },
+  copos: {
+    ancho: 24,
+    interior: `<path d="M12 2 V14 M6.8 5 L17.2 11 M6.8 11 L17.2 5" fill="none" stroke="${color}" stroke-width="1.2"/>`,
+  },
+};
+
+const motivo = id === 'ninguno' ? undefined : motivos[id];
+const svg = motivo
+  ? `<svg xmlns="http://www.w3.org/2000/svg" width="${motivo.ancho}" height="16" viewBox="0 0 ${motivo.ancho} 16">${motivo.interior}</svg>`
+  : '';
+const fondo = svg ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : 'none';
+---
+
+{motivo && <span class="ornamento" aria-hidden="true" style={`background-image:${fondo}`} />}

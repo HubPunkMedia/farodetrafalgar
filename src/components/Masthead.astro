@@ -1,0 +1,46 @@
+---
+import Ornamento from './Ornamento.astro';
+import { SITE_NAME, SITE_TAGLINE, SECTIONS, UI, type Section } from '../ui';
+import { edicionTexto, sectionPath } from '../lib/articles';
+import type { CabeceraActiva } from '../lib/cabeceras';
+
+interface Props {
+  cabecera: CabeceraActiva;
+  currentSection?: Section;
+  fecha?: Date;
+  edicionFecha?: Date;
+}
+
+const { cabecera, currentSection, fecha = new Date(), edicionFecha = fecha } = Astro.props;
+
+const fechaTexto = new Intl.DateTimeFormat('es-ES', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Madrid',
+}).format(fecha);
+const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+---
+
+<header class="masthead">
+  <div class="masthead-top">
+    <span>{fechaCapitalizada}</span>
+    <span>{edicionTexto(edicionFecha)}</span>
+  </div>
+  <div class="masthead-brand">
+    {cabecera.motivo && <p class="motivo">{UI.specialHeader} · {cabecera.motivo}</p>}
+    <a class="wordmark" href="/">{SITE_NAME}</a>
+    <p class="tagline">{SITE_TAGLINE}</p>
+    <Ornamento id={cabecera.tema.ornamento} color={cabecera.tema.acento} papel={cabecera.tema.papel} />
+  </div>
+  <nav class="secciones" aria-label="Secciones">
+    {
+      SECTIONS.map((s) => (
+        <a href={sectionPath(s)} aria-current={currentSection === s ? 'page' : undefined}>
+          {UI.sections[s]}
+        </a>
+      ))
+    }
+  </nav>
+</header>

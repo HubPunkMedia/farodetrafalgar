@@ -1,0 +1,77 @@
+export const SITE_NAME = 'Faro de Trafalgar';
+export const SITE_TAGLINE = 'El diario de La Janda';
+
+export const SECTIONS = [
+  'vejer',
+  'conil',
+  'barbate',
+  'zahara',
+  'medina-sidonia',
+  'benalup',
+  'cadiz-cf',
+  'coac',
+] as const;
+export type Section = (typeof SECTIONS)[number];
+
+export const UI = {
+  sections: {
+    vejer: 'Vejer',
+    conil: 'Conil',
+    barbate: 'Barbate',
+    zahara: 'Zahara',
+    'medina-sidonia': 'Medina Sidonia',
+    benalup: 'Benalup',
+    'cadiz-cf': 'Cádiz CF',
+    coac: 'COAC',
+  },
+  sectionFull: {
+    vejer: 'Vejer de la Frontera',
+    conil: 'Conil de la Frontera',
+    barbate: 'Barbate',
+    zahara: 'Zahara de los Atunes',
+    'medina-sidonia': 'Medina Sidonia',
+    benalup: 'Benalup-Casas Viejas',
+    'cadiz-cf': 'Cádiz Club de Fútbol',
+    coac: 'Concurso Oficial de Agrupaciones Carnavalescas',
+  },
+  sectionBlurb: {
+    vejer: 'Actualidad municipal, patrimonio y fiestas de Vejer de la Frontera.',
+    conil: 'Actualidad municipal, costa y sector pesquero de Conil de la Frontera.',
+    barbate: 'Actualidad municipal, puerto, almadraba y sanidad de Barbate.',
+    zahara: 'Actualidad de Zahara de los Atunes, pedanía de Barbate.',
+    'medina-sidonia': 'Actualidad municipal y patrimonio de Medina Sidonia.',
+    benalup: 'Actualidad municipal de Benalup-Casas Viejas.',
+    'cadiz-cf': 'Toda la información del Cádiz Club de Fútbol.',
+    coac: 'El Concurso Oficial de Agrupaciones Carnavalescas, fase a fase.',
+  },
+  latest: 'Última hora',
+  moreNews: 'Más noticias',
+  sources: 'Fuentes',
+  published: 'Publicado',
+  updated: 'Actualizado',
+  minutesRead: 'min de lectura',
+  byline: 'Redacción Faro de Trafalgar · IA',
+  aiDisclosure:
+    'Contenido e imagen generados por IA y verificados contra las fuentes citadas. Faro de Trafalgar declara su uso de IA en cada artículo.',
+  editions: 'Ediciones 8:00 y 16:00',
+  edicionManana: 'Edición de mañana',
+  edicionTarde: 'Edición de tarde',
+  specialHeader: 'Cabecera especial',
+  skip: 'Saltar al contenido',
+  emptyState: 'Todavía no hay noticias publicadas. La próxima edición llega a las 8:00 o a las 16:00.',
+  emptySection: 'Todavía no hay noticias en esta sección.',
+  about: 'Nosotros',
+  aboutTitle: 'Qué es Faro de Trafalgar',
+  aboutBody: [
+    'Faro de Trafalgar es un periódico digital de la comarca de La Janda, en la provincia de Cádiz. Cubre la actualidad de Vejer, Conil, Barbate, Zahara de los Atunes, Medina Sidonia y Benalup-Casas Viejas, y reserva dos secciones propias al Cádiz Club de Fútbol y al Concurso Oficial de Agrupaciones Carnavalescas (COAC).',
+    'Los artículos los redacta un agente de IA a partir de fuentes públicas, que se citan al pie de cada pieza. Ningún contenido se publica sin referencia verificable.',
+    'El periódico sale dos veces al día: a las 8:00 y a las 16:00. En días de fiesta la cabecera cambia de color, de adorno y de motivo, pero la tipografía y el orden de las secciones se mantienen.',
+    'El proyecto es open-source: el sitio se genera con Astro y cada artículo queda versionado en Git, de modo que cualquier corrección es auditable y reversible.',
+    '¿Detectas un error o tienes una noticia de la comarca? Escríbenos y lo corregimos con nota de cambios visible.',
+  ],
+  footerNote: 'Noticias generadas con IA · fuentes citadas · ediciones 8:00 y 16:00',
+  rss: 'RSS',
+  notFoundTitle: 'Página no encontrada',
+  notFoundBody: 'La página que buscas no existe o ha cambiado de dirección.',
+  backHome: 'Volver a portada',
+};

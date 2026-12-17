@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, UI } from '../ui';
+---
+
+<Base title={`${UI.aboutTitle} · ${SITE_NAME}`} description={UI.aboutBody[0]} path="/nosotros/">
+  <article class="article">
+    <h1>{UI.aboutTitle}</h1>
+    {UI.aboutBody.map((parrafo) => <p>{parrafo}</p>)}
+    <p class="disclosure">{UI.aiDisclosure}</p>
+  </article>
+</Base>

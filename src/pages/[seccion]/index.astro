@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE_NAME, SECTIONS, UI, type Section } from '../../ui';
+import { publishedArticles, sectionPath } from '../../lib/articles';
+
+export function getStaticPaths() {
+  return SECTIONS.map((seccion) => ({ params: { seccion }, props: { seccion } }));
+}
+
+const { seccion } = Astro.props as { seccion: Section };
+const articles = (await publishedArticles()).filter((article) => article.data.seccion === seccion);
+---
+
+<Base
+  title={`${UI.sections[seccion]} · ${SITE_NAME}`}
+  description={UI.sectionBlurb[seccion]}
+  path={sectionPath(seccion)}
+  currentSection={seccion}
+  edicionFecha={articles[0]?.data.pubDate}
+>
+  <header class="section-head">
+    <h1>{UI.sectionFull[seccion]}</h1>
+    <p class="dek">{UI.sectionBlurb[seccion]}</p>
+  </header>
+  {
+    articles.length > 0 ? (
+      <div class="grid">
+        {articles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">{UI.emptySection}</p>
+    )
+  }
+</Base>

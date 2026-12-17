@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, UI } from '../ui';
+---
+
+<Base title={`${UI.notFoundTitle} · ${SITE_NAME}`} description={UI.notFoundBody} path="/404/">
+  <article class="article">
+    <h1>{UI.notFoundTitle}</h1>
+    <p>{UI.notFoundBody}</p>
+    <p><a href="/">{UI.backHome}</a></p>
+  </article>
+</Base>

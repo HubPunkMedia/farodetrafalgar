@@ -1,0 +1,17 @@
+---
+import { SITE_NAME, SITE_TAGLINE, UI } from '../ui';
+---
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">{SITE_NAME}</p>
+      <p class="footer-tagline">{SITE_TAGLINE}</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <a href="/nosotros/">{UI.about}</a>
+      <a href="/rss.xml">{UI.rss}</a>
+    </nav>
+    <p class="footer-note">{UI.footerNote}</p>
+  </div>
+</footer>

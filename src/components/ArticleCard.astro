@@ -1,0 +1,29 @@
+---
+import { UI } from '../ui';
+import { articlePath, formatDate, formatTime, sectionPath, type Article } from '../lib/articles';
+
+interface Props {
+  article: Article;
+  lead?: boolean;
+}
+
+const { article, lead = false } = Astro.props;
+const { title, description, seccion, pubDate, image, imageAlt } = article.data;
+const Titulo = lead ? 'h2' : 'h3';
+---
+
+<article class={lead ? 'card lead' : 'card'}>
+  {
+    lead && (
+      <a class="card-media" href={articlePath(article)}>
+        <img src={image} alt={imageAlt} loading="eager" />
+      </a>
+    )
+  }
+  <div class="card-text">
+    <p class="kicker"><a href={sectionPath(seccion)}>{UI.sections[seccion]}</a></p>
+    <Titulo><a href={articlePath(article)}>{title}</a></Titulo>
+    <p class="dek">{description}</p>
+    <p class="meta">{formatDate(pubDate)} · {formatTime(pubDate)}</p>
+  </div>
+</article>

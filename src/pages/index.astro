@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { SITE_NAME, SITE_TAGLINE, UI } from '../ui';
+import { publishedArticles } from '../lib/articles';
+
+const articles = await publishedArticles();
+const [lead, ...rest] = articles;
+const grid = rest.slice(0, 12);
+---
+
+<Base
+  title={`${SITE_NAME} · ${SITE_TAGLINE}`}
+  description={UI.aboutBody[0]}
+  path="/"
+  edicionFecha={lead?.data.pubDate}
+>
+  <h1 class="kicker">{UI.latest}</h1>
+  {
+    lead ? (
+      <>
+        <ArticleCard article={lead} lead />
+        {grid.length > 0 && (
+          <>
+            <h2 class="kicker" style="margin-top: 2.5rem">{UI.moreNews}</h2>
+            <div class="grid">
+              {grid.map((article) => (
+                <ArticleCard article={article} />
+              ))}
+            </div>
+          </>
+        )}
+      </>
+    ) : (
+      <p class="empty">{UI.emptyState}</p>
+    )
+  }
+</Base>

@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE_NAME, UI } from '../../ui';
+import {
+  articlePath,
+  edicionTexto,
+  formatDate,
+  formatTime,
+  publishedArticles,
+  readingMinutes,
+  sectionPath,
+} from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await publishedArticles();
+  return articles.map((article) => ({
+    params: { seccion: article.data.seccion, slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, description, seccion, pubDate, updatedDate, sources, image, imageAlt } = article.data;
+const { Content } = await render(article);
+---
+
+<Base
+  title={`${title} · ${SITE_NAME}`}
+  description={description}
+  path={articlePath(article)}
+  ogImage={image}
+  currentSection={seccion}
+  edicionFecha={pubDate}
+>
+  <article class="article">
+    <p class="kicker"><a href={sectionPath(seccion)}>{UI.sections[seccion]}</a></p>
+    <h1>{title}</h1>
+    <p class="dek">{description}</p>
+    <div class="meta">
+      <span>{UI.byline}</span>
+      <span>{UI.published}: {formatDate(pubDate)} · {formatTime(pubDate)}</span>
+      {updatedDate && <span>{UI.updated}: {formatDate(updatedDate)}</span>}
+      <span>{edicionTexto(pubDate)}</span>
+      <span>{readingMinutes(article)} {UI.minutesRead}</span>
+    </div>
+    <div class="article-body">
+      <figure class="article-hero">
+        <img src={image} alt={imageAlt} />
+        <figcaption>{imageAlt}</figcaption>
+      </figure>
+      <Content />
+    </div>
+    {
+      sources.length > 0 && (
+        <section class="sources">
+          <h2>{UI.sources}</h2>
+          <ol>
+            {sources.map((source) => (
+              <li>
+                <a href={source.url} rel="noopener noreferrer">{source.title}</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+    <p class="disclosure">{UI.aiDisclosure}</p>
+  </article>
+</Base>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Faro de Trafalgar">
+  <rect width="64" height="64" fill="#f5f0e6" />
+  <path d="M0 52 Q8 46 16 52 T32 52 T48 52 T64 52 V64 H0 Z" fill="#16263f" />
+  <path d="M26 52 L28 26 H36 L38 52 Z" fill="#16263f" />
+  <rect x="27" y="34" width="10" height="6" fill="#a63a22" />
+  <rect x="26" y="18" width="12" height="8" fill="#f5f0e6" stroke="#16263f" stroke-width="2" />
+  <path d="M24 18 L32 10 L40 18 Z" fill="#a63a22" />
+  <path d="M38 20 L58 12 V28 Z" fill="#a63a22" opacity="0.35" />
+</svg>
