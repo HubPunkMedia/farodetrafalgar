@@ -46,10 +46,10 @@ export const TEMAS = {
   },
   navidad: {
     nombre: 'Navidad',
-    papel: '#f6f2ea',
-    tinta: '#143029',
-    acento: '#8f2418',
-    tenue: '#cbc7bb',
+    papel: '#e3ecf0',
+    tinta: '#0f3a2d',
+    acento: '#a1201a',
+    tenue: '#bccad0',
     ornamento: 'copos',
   },
 } satisfies Record<string, Tema>;
