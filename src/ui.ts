@@ -66,7 +66,7 @@ export const UI = {
     'Hechos históricos con día y mes de la comarca de La Janda y de la provincia de Cádiz. Cada entrada enlaza a la fuente con la que se ha verificado.',
   ephemeridesToday: 'Tal día como hoy',
   ephemeridesTodayBadge: 'Hoy',
-  ephemeridesNone: 'Hoy no hay ninguna efemérides registrada. Las próximas son:',
+  ephemeridesNone: 'Hoy no hay ninguna efemérides registrada. La más próxima es:',
   ephemeridesAll: 'Ver todas las efemérides',
   ephemeridesProvince: 'Provincia de Cádiz',
   ephemeridesNote:

@@ -59,16 +59,13 @@ export function hoy(date: Date = new Date()): { dia: number; mes: number } {
   return { dia: valor('day'), mes: valor('month') };
 }
 
-export function deHoy(date: Date = new Date()): Efemeride[] {
+export function proxima(date: Date = new Date()): Efemeride {
   const { dia, mes } = hoy(date);
-  return efemerides().filter((e) => e.dia === dia && e.mes === mes);
-}
-
-export function proximas(date: Date = new Date(), limite = 3): Efemeride[] {
-  const { dia, mes } = hoy(date);
-  const clave = mes * 100 + dia;
   const ordenadas = efemerides();
-  return [...ordenadas.filter((e) => e.mes * 100 + e.dia > clave), ...ordenadas].slice(0, limite);
+  const deHoyEntradas = ordenadas.filter((e) => e.dia === dia && e.mes === mes);
+  if (deHoyEntradas.length > 0) return deHoyEntradas.reduce((a, b) => (b.anio > a.anio ? b : a));
+  const clave = mes * 100 + dia;
+  return [...ordenadas.filter((e) => e.mes * 100 + e.dia > clave), ...ordenadas][0];
 }
 
 export function fechaTexto(entrada: Efemeride): string {

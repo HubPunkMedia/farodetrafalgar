@@ -1,34 +1,20 @@
 ---
 import Efemeride from './Efemeride.astro';
-import { MESES, deHoy, hoy, proximas } from '../lib/efemerides';
+import { MESES, hoy, proxima } from '../lib/efemerides';
 import { UI } from '../ui';
 
 const fecha = hoy();
-const deHoyEntradas = deHoy();
-const siguientes = deHoyEntradas.length > 0 ? [] : proximas();
+const entrada = proxima();
+const esHoy = entrada.dia === fecha.dia && entrada.mes === fecha.mes;
 ---
 
 <section class="efemerides" aria-labelledby="efemerides-hoy">
   <h2 class="kicker" id="efemerides-hoy">
     {UI.ephemeridesToday} · {fecha.dia} de {MESES[fecha.mes - 1]}
   </h2>
-  {
-    deHoyEntradas.length > 0 ? (
-      <ol class="efemerides-lista">
-        {deHoyEntradas.map((entrada) => (
-          <Efemeride entrada={entrada} hoy />
-        ))}
-      </ol>
-    ) : (
-      <>
-        <p class="efemerides-vacio">{UI.ephemeridesNone}</p>
-        <ol class="efemerides-lista">
-          {siguientes.map((entrada) => (
-            <Efemeride entrada={entrada} />
-          ))}
-        </ol>
-      </>
-    )
-  }
+  {!esHoy && <p class="efemerides-vacio">{UI.ephemeridesNone}</p>}
+  <ol class="efemerides-lista">
+    <Efemeride entrada={entrada} hoy={esHoy} />
+  </ol>
   <p class="efemerides-todas"><a href="/efemerides/">{UI.ephemeridesAll}</a></p>
 </section>
