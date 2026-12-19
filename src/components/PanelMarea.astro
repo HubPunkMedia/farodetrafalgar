@@ -1,0 +1,201 @@
+---
+import { PUNTO } from '../lib/marea';
+---
+
+<aside class="panel" aria-labelledby="panel-titulo" data-panel>
+  <header class="panel-head">
+    <p class="kicker">La Janda · {PUNTO.nombre}</p>
+    <h2 id="panel-titulo">Tiempo y mar</h2>
+    <p class="panel-estado" data-panel-estado>Actualizando datos…</p>
+  </header>
+
+  <div class="panel-cuerpo" data-panel-cuerpo hidden>
+    <section class="panel-bloque">
+      <h3>Tiempo · próximas 8 horas</h3>
+      <p class="panel-resumen" data-panel-tiempo></p>
+      <div class="tira" data-panel-tiras-tiempo></div>
+    </section>
+
+    <section class="panel-bloque">
+      <h3>Viento · próximas 8 horas</h3>
+      <p class="panel-resumen" data-panel-viento></p>
+      <div class="tira" data-panel-tiras-viento></div>
+    </section>
+
+    <section class="panel-bloque">
+      <h3>Pleamar y bajamar</h3>
+      <div class="panel-curva" data-panel-curva></div>
+      <ul class="mareas" data-panel-mareas></ul>
+    </section>
+
+    <section class="panel-bloque">
+      <h3>Intensidad de marea y oleaje</h3>
+      <dl class="panel-datos" data-panel-mar></dl>
+    </section>
+
+    <section class="panel-bloque">
+      <h3>Salida y puesta del sol</h3>
+      <dl class="panel-datos" data-panel-sol></dl>
+    </section>
+
+    <p class="panel-nota">
+      Datos de Open-Meteo. Las mareas van ajustadas a la tabla publicada de Barbate: el error medido
+      es de unos 5 minutos y 0,2 m.
+    </p>
+  </div>
+
+  <noscript>
+    <p class="panel-nota">Activa JavaScript para ver el tiempo, el viento y las mareas.</p>
+  </noscript>
+</aside>
+
+<script>
+  import { cargarPanel, cardinal, numero, type Extremo, type Hora, type Panel } from '../lib/marea';
+
+  const CLAVE = 'faro-panel-v1';
+  const VIGENCIA = 15 * 60 * 1000;
+
+  const panel = document.querySelector<HTMLElement>('[data-panel]');
+  if (panel) {
+    const estado = panel.querySelector<HTMLElement>('[data-panel-estado]');
+    const cuerpo = panel.querySelector<HTMLElement>('[data-panel-cuerpo]');
+    const pinta = (selector: string, html: string) => {
+      const hueco = panel.querySelector<HTMLElement>(selector);
+      if (hueco) hueco.innerHTML = html;
+    };
+
+    const esc = (texto: string) =>
+      texto.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
+    const val = (valor: number, decimales = 0) => (Number.isFinite(valor) ? numero(valor, decimales) : '–');
+    const flecha = (grados: number) =>
+      `<svg class="flecha" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${(grados + 180).toFixed(0)}deg)"><path d="M8 1.5 12.5 14 8 11 3.5 14Z" fill="currentColor"/></svg>`;
+
+    const pintaTiempo = (horas: Hora[]) => {
+      const ahora = horas[0];
+      if (!ahora) return;
+      const lluvia = ahora.lluvia > 0 ? ` · lluvia ${Math.round(ahora.lluvia)} %` : '';
+      pinta(
+        '[data-panel-tiempo]',
+        `<b>${val(ahora.temp, 1)} °C</b> · ${esc(ahora.cielo)} · sensación ${val(ahora.sensacion, 1)} °C${lluvia}`,
+      );
+      pinta(
+        '[data-panel-tiras-tiempo]',
+        horas
+          .map(
+            (h, i) =>
+              `<span class="celda${i === 0 ? ' es-ahora' : ''}"><i>${esc(h.hora.slice(0, 2))}h</i><b>${val(h.temp)}°</b></span>`,
+          )
+          .join(''),
+      );
+    };
+
+    const pintaViento = (horas: Hora[]) => {
+      const ahora = horas[0];
+      if (!ahora) return;
+      pinta(
+        '[data-panel-viento]',
+        `<b>${val(ahora.viento)} km/h</b> del ${cardinal(ahora.direccion)} · rachas de ${val(ahora.racha)} km/h`,
+      );
+      pinta(
+        '[data-panel-tiras-viento]',
+        horas
+          .map(
+            (h, i) =>
+              `<span class="celda${i === 0 ? ' es-ahora' : ''}" title="${val(h.viento)} km/h del ${cardinal(h.direccion)}"><i>${esc(h.hora.slice(0, 2))}h</i><b>${val(h.viento)}</b>${flecha(h.direccion)}</span>`,
+          )
+          .join(''),
+      );
+    };
+
+    const pintaCurva = (curva: Panel['curva'], extremos: Extremo[]) => {
+      if (curva.length < 2) return '';
+      const ancho = 280;
+      const alto = 56;
+      const margen = 5;
+      const x0 = curva[0].ms;
+      const x1 = curva[curva.length - 1].ms;
+      const alturas = curva.map((p) => p.h);
+      const y0 = Math.min(...alturas);
+      const y1 = Math.max(...alturas);
+      const X = (ms: number) => margen + ((ms - x0) / (x1 - x0 || 1)) * (ancho - 2 * margen);
+      const Y = (h: number) => alto - margen - ((h - y0) / (y1 - y0 || 1)) * (alto - 2 * margen);
+      const trazo = curva
+        .map((p, i) => `${i ? 'L' : 'M'}${X(p.ms).toFixed(1)} ${Y(p.h).toFixed(1)}`)
+        .join(' ');
+      const puntos = extremos
+        .filter((e) => e.ms >= x0 && e.ms <= x1)
+        .map((e) => `<circle cx="${X(e.ms).toFixed(1)}" cy="${Y(e.altura).toFixed(1)}" r="2.6"/>`)
+        .join('');
+      return `<svg class="curva" viewBox="0 0 ${ancho} ${alto}" role="img" aria-label="Evolución de la marea en las próximas horas"><path d="${trazo}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${puntos}</svg>`;
+    };
+
+    const pintaMareas = (datos: Panel) => {
+      pinta('[data-panel-curva]', pintaCurva(datos.curva, datos.extremos));
+      pinta(
+        '[data-panel-mareas]',
+        datos.extremos
+          .map(
+            (e) =>
+              `<li class="marea"><span class="tipo">${e.tipo === 'P' ? 'Pleamar' : 'Bajamar'}</span><span class="hora">${esc(e.hora)}</span><span class="alt">${val(e.altura, 2)} m</span><span class="dia">${esc(e.dia)}</span></li>`,
+          )
+          .join(''),
+      );
+      pinta(
+        '[data-panel-mar]',
+        `<div><dt>Marea</dt><dd>${datos.claseMarea} · rango de ${val(datos.rango, 1)} m</dd></div>` +
+          `<div><dt>Oleaje</dt><dd>${val(datos.oleaje.altura, 1)} m · ${val(datos.oleaje.periodo, 1)} s · del ${cardinal(datos.oleaje.direccion)}</dd></div>`,
+      );
+      pinta(
+        '[data-panel-sol]',
+        `<div><dt>Salida</dt><dd>${esc(datos.sol.amanecer)}</dd></div><div><dt>Puesta</dt><dd>${esc(datos.sol.ocaso)}</dd></div>`,
+      );
+    };
+
+    const pintaPanel = (datos: Panel) => {
+      pintaTiempo(datos.horas);
+      pintaViento(datos.horas);
+      pintaMareas(datos);
+      if (cuerpo) cuerpo.hidden = false;
+      if (estado) {
+        const hora = new Intl.DateTimeFormat('es-ES', {
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'Europe/Madrid',
+        }).format(new Date(datos.generado));
+        estado.textContent = `Actualizado a las ${hora}`;
+      }
+    };
+
+    const enCache = (): Panel | null => {
+      try {
+        const crudo = sessionStorage.getItem(CLAVE);
+        if (!crudo) return null;
+        const datos = JSON.parse(crudo) as Panel;
+        return Date.now() - datos.generado < VIGENCIA ? datos : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const guardado = (datos: Panel) => {
+      try {
+        sessionStorage.setItem(CLAVE, JSON.stringify(datos));
+      } catch {
+        // sin almacenamiento de sesión el panel se recarga en cada visita
+      }
+    };
+
+    const cacheado = enCache();
+    if (cacheado) pintaPanel(cacheado);
+
+    cargarPanel()
+      .then((datos) => {
+        guardado(datos);
+        pintaPanel(datos);
+      })
+      .catch(() => {
+        if (cacheado) return;
+        if (estado) estado.textContent = 'No se han podido actualizar los datos.';
+      });
+  }
+</script>

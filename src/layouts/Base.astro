@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
+import PanelMarea from '../components/PanelMarea.astro';
 import { cabeceraActiva } from '../lib/cabeceras';
 import { UI, type Section } from '../ui';
 
@@ -29,9 +30,12 @@ const variables = `--papel:${tema.papel};--tinta:${tema.tinta};--acento:${tema.a
     <Masthead cabecera={cabecera} currentSection={currentSection} edicionFecha={edicionFecha}>
       <slot name="esquina" slot="esquina" />
     </Masthead>
-    <main id="contenido" class="wrap main">
-      <slot />
-    </main>
+    <div class="wrap layout">
+      <main id="contenido" class="main">
+        <slot />
+      </main>
+      <PanelMarea />
+    </div>
     <Footer />
   </body>
 </html>
