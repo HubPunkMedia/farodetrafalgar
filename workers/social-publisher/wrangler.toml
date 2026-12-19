@@ -8,5 +8,5 @@ kv_namespaces = [{ binding = "SOCIAL_KV", id = "0fbadcc1e3b440d998407d00b3a62c8e
 crons = ["*/30 * * * *"]
 
 [vars]
-FB_PAGE_ID = ""
-IG_USER_ID = ""
+FB_PAGE_ID = "1516682458197545"
+IG_USER_ID = "17841454864909712"
