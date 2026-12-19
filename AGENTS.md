@@ -13,6 +13,7 @@ Periódico digital de la comarca de La Janda (Cádiz). Astro SSG, un solo idioma
 - `src/ui.ts` — nombre, lema y las ocho secciones.
 - `src/content.config.ts` — esquema zod de `articles`.
 - `src/content/articles/*.md` — noticias. Reglas en `EDITORIAL.md`.
+- `NOTICIAS_IDEAS.md` — ideas propuestas por el usuario; la automatización toma la primera pendiente.
 - `src/data/cabeceras.json`, `src/lib/cabeceras.ts`, `src/lib/temas.ts` — cabecera personalizable por fechas.
 - `src/components/Masthead.astro` y `src/components/Ornamento.astro` — cabecera, adornos y navegación.
 - `public/brand/faro-og.jpg` — imagen por defecto para redes.
