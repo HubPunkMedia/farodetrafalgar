@@ -952,3 +952,73 @@ html[data-modo='eclipse'] body {
   line-height: 1.4;
   color: var(--apagado);
 }
+
+/* Efemérides */
+.efemerides {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--tinta);
+}
+
+.efemerides .kicker,
+.efemerides-mes .kicker {
+  margin-bottom: 1rem;
+}
+
+.efemerides-mes {
+  margin-top: 2.5rem;
+}
+
+.efemerides-lista {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.efemeride h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.efemeride-texto {
+  margin: 0 0 0.4rem;
+}
+
+.efemeride-fuentes {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--apagado);
+}
+
+.efemeride-fuentes a {
+  color: var(--acento);
+}
+
+.efemerides-vacio {
+  margin: 0 0 1.25rem;
+  font-style: italic;
+}
+
+.efemerides-todas {
+  margin: 1.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.efemerides-todas a {
+  color: var(--acento);
+}
+
+.efemeride-hoy {
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  background: var(--acento);
+  color: var(--papel);
+}

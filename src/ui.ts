@@ -60,6 +60,17 @@ export const UI = {
   skip: 'Saltar al contenido',
   emptyState: 'Todavía no hay noticias publicadas. La próxima edición llega a las 8:00 o a las 16:00.',
   emptySection: 'Todavía no hay noticias en esta sección.',
+  ephemerides: 'Efemérides',
+  ephemeridesTitle: 'Efemérides de La Janda y Cádiz',
+  ephemeridesBlurb:
+    'Hechos históricos con día y mes de la comarca de La Janda y de la provincia de Cádiz. Cada entrada enlaza a la fuente con la que se ha verificado.',
+  ephemeridesToday: 'Tal día como hoy',
+  ephemeridesTodayBadge: 'Hoy',
+  ephemeridesNone: 'Hoy no hay ninguna efemérides registrada. Las próximas son:',
+  ephemeridesAll: 'Ver todas las efemérides',
+  ephemeridesProvince: 'Provincia de Cádiz',
+  ephemeridesNote:
+    'Las efemérides son fijas: no cambian con cada edición, solo cuando se añade o se corrige una entrada en src/data/efemerides.json.',
   about: 'Nosotros',
   aboutTitle: 'Qué es Faro de Trafalgar',
   aboutBody: [

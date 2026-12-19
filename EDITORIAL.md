@@ -11,7 +11,7 @@ Periódico digital de la comarca de La Janda (Cádiz), en **español únicamente
 5. Tono periodístico y sobrio: titular con el dato; entradilla clara; subtítulos `##`; cierre con lo que queda por confirmar o la próxima fecha clave.
 6. La sección (`seccion`) es una de las ocho de `src/ui.ts`; no se inventa ninguna otra.
 7. **Cabeceras de evento:** si la ejecución coincide con una fiesta o evento de la comarca, añade su rango de fechas a `src/data/cabeceras.json` en el mismo commit. No se toca el código de los temas.
-8. No hay tira diaria ni viñeta: no se crea ningún JSON diario.
+8. No hay tira diaria ni viñeta: no se crea ningún JSON diario. Las efemérides son fijas (`src/data/efemerides.json`) y no se generan ni se tocan en cada ejecución.
 9. **Ideas propuestas:** lee `NOTICIAS_IDEAS.md` en la raíz del repo. Si hay líneas `- [ ]` en «Pendientes», usa la PRIMERA como tema de esta ejecución solo si sigue siendo un desarrollo verificable y reciente (≤ 7 días) y encaja en una de las ocho secciones; si no lo es, sáltala y pasa a la siguiente. En el mismo commit muévela a «Usadas» como `- [x] <YYYY-MM-DD> — <tema>`. Si no hay pendientes, elige tema como siempre. No borres ni reordenes el resto.
 
 ## Archivo y frontmatter (exacto)

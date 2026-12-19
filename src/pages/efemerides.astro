@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Efemeride from '../components/Efemeride.astro';
+import { SITE_NAME, UI } from '../ui';
+import { hoy, porMes, type Efemeride } from '../lib/efemerides';
+
+const grupos = porMes();
+const fecha = hoy();
+const esHoy = (entrada: Efemeride) => entrada.dia === fecha.dia && entrada.mes === fecha.mes;
+---
+
+<Base title={`${UI.ephemerides} · ${SITE_NAME}`} description={UI.ephemeridesBlurb} path="/efemerides/">
+  <header class="section-head">
+    <h1>{UI.ephemeridesTitle}</h1>
+    <p class="dek">{UI.ephemeridesBlurb}</p>
+  </header>
+
+  {
+    grupos.map((grupo) => (
+      <section class="efemerides-mes">
+        <h2 class="kicker">{grupo.nombre}</h2>
+        <ol class="efemerides-lista">
+          {grupo.entradas.map((entrada) => (
+            <Efemeride entrada={entrada} hoy={esHoy(entrada)} />
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <p class="disclosure">{UI.ephemeridesNote}</p>
+</Base>

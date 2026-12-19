@@ -1,0 +1,381 @@
+{
+  "entradas": [
+    {
+      "dia": 11,
+      "mes": 1,
+      "anio": 1933,
+      "titulo": "Sucesos de Casas Viejas",
+      "texto": "El 11 de enero de 1933 un grupo de anarquistas de la CNT se sublevó en Casas Viejas, hoy Benalup-Casas Viejas, y proclamó el comunismo libertario. Los sucesos, que se prolongaron hasta el día 12, abrieron una crisis política en la Segunda República.",
+      "ambito": "janda",
+      "seccion": "benalup",
+      "fuentes": [
+        { "titulo": "Sucesos de Casas Viejas · Wikipedia", "url": "https://es.wikipedia.org/wiki/Sucesos_de_Casas_Viejas" },
+        { "titulo": "Benalup-Casas Viejas · Wikipedia", "url": "https://es.wikipedia.org/wiki/Benalup-Casas_Viejas" }
+      ]
+    },
+    {
+      "dia": 12,
+      "mes": 1,
+      "anio": 1910,
+      "titulo": "Se inaugura el Gran Teatro Falla",
+      "texto": "El 12 de enero de 1910 se inauguró el Gran Teatro de Cádiz, hoy Gran Teatro Falla, con una sinfonía de Barbieri. Las obras, iniciadas en 1884, no se habían terminado hasta 1905. Desde 1926 lleva el nombre del compositor gaditano.",
+      "ambito": "provincia",
+      "seccion": "coac",
+      "fuentes": [
+        { "titulo": "Gran Teatro Falla · Wikipedia", "url": "https://es.wikipedia.org/wiki/Gran_Teatro_Falla" }
+      ]
+    },
+    {
+      "dia": 6,
+      "mes": 3,
+      "anio": 1922,
+      "titulo": "Alfonso XIII concede el título de Conde de Barbate",
+      "texto": "A petición de los vecinos, el rey Alfonso XIII concedió a Serafín Romeu Fages el título de Conde de Barbate el 6 de marzo de 1922. Romeu, de la familia que explotaba las almadrabas, había promovido la conducción de aguas y el adoquinado de las calles de Barbate y Zahara.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [{ "titulo": "Barbate · Wikipedia", "url": "https://es.wikipedia.org/wiki/Barbate" }]
+    },
+    {
+      "dia": 7,
+      "mes": 3,
+      "anio": 1998,
+      "titulo": "Barbate recupera su nombre",
+      "texto": "El 7 de marzo de 1998 Barbate recuperó su denominación mediante un decreto de la Junta de Andalucía. Desde 1950 el municipio se llamaba oficialmente Barbate de Franco.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [{ "titulo": "Barbate · Wikipedia", "url": "https://es.wikipedia.org/wiki/Barbate" }]
+    },
+    {
+      "dia": 11,
+      "mes": 3,
+      "anio": 1938,
+      "titulo": "Barbate se independiza de Vejer",
+      "texto": "El 11 de marzo de 1938 se produjo la segregación de Barbate, que hasta entonces dependía de Vejer de la Frontera, y la localidad costera se convirtió en municipio con consistorio propio.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [
+        { "titulo": "Barbate · Wikipedia", "url": "https://es.wikipedia.org/wiki/Barbate" },
+        { "titulo": "Vejer de la Frontera · Wikipedia", "url": "https://es.wikipedia.org/wiki/Vejer_de_la_Frontera" }
+      ]
+    },
+    {
+      "dia": 12,
+      "mes": 5,
+      "anio": 1717,
+      "titulo": "La Casa de Contratación se traslada a Cádiz",
+      "texto": "Felipe V trasladó a Cádiz la Casa de Contratación y la Audiencia el 12 de mayo de 1717. Carlos IV suprimiría ambas en 1790.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        { "titulo": "Casa de contratación · Wikipedia", "url": "https://es.wikipedia.org/wiki/Casa_de_contratación" }
+      ]
+    },
+    {
+      "dia": 5,
+      "mes": 6,
+      "anio": 1977,
+      "titulo": "El Cádiz CF asciende a Primera División",
+      "texto": "El 5 de junio de 1977 el Cádiz venció por 2-0 al Tarrasa en su estadio, con goles de Villalba y Ortega, y consiguió el ascenso a Primera División.",
+      "ambito": "provincia",
+      "seccion": "cadiz-cf",
+      "fuentes": [
+        { "titulo": "Cádiz Club de Fútbol · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cádiz_Club_de_Fútbol" }
+      ]
+    },
+    {
+      "dia": 6,
+      "mes": 6,
+      "anio": 1976,
+      "titulo": "Se celebran las últimas Fiestas Típicas Gaditanas",
+      "texto": "El 6 de junio de 1976 se celebraron las últimas Fiestas Típicas Gaditanas. Al año siguiente las fiestas volvieron a febrero y recuperaron la denominación de carnavales.",
+      "ambito": "provincia",
+      "seccion": "coac",
+      "fuentes": [
+        { "titulo": "Carnaval de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Carnaval_de_Cádiz" }
+      ]
+    },
+    {
+      "dia": 30,
+      "mes": 6,
+      "anio": 1596,
+      "titulo": "La flota inglesa toma Cádiz",
+      "texto": "El 30 de junio de 1596, a las dos de la madrugada, se avistó desde Cádiz la flota inglesa mandada por Charles Howard y el conde de Essex. La toma de la ciudad se prolongó hasta el 15 de julio.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [{ "titulo": "Toma de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Toma_de_Cádiz" }]
+    },
+    {
+      "dia": 15,
+      "mes": 7,
+      "anio": 1596,
+      "titulo": "Termina la toma de Cádiz",
+      "texto": "El 15 de julio de 1596 terminó la toma de Cádiz por la flota inglesa de Charles Howard y el conde de Essex, que había comenzado el 30 de junio.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [{ "titulo": "Toma de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Toma_de_Cádiz" }]
+    },
+    {
+      "dia": 12,
+      "mes": 7,
+      "anio": 2020,
+      "titulo": "El Cádiz CF vuelve a Primera División",
+      "texto": "El 12 de julio de 2020, tras perder el Real Zaragoza contra el Real Oviedo, el Cádiz ascendió a Primera División a falta de dos jornadas, catorce años después de su último paso por la categoría.",
+      "ambito": "provincia",
+      "seccion": "cadiz-cf",
+      "fuentes": [
+        { "titulo": "Cádiz Club de Fútbol · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cádiz_Club_de_Fútbol" }
+      ]
+    },
+    {
+      "dia": 24,
+      "mes": 8,
+      "anio": 2020,
+      "titulo": "El Juan Sebastián Elcano zarpa de La Carraca",
+      "texto": "El 24 de agosto de 2020 el buque escuela de la Armada Española Juan Sebastián Elcano zarpó desde su base naval de La Carraca, en San Fernando, para dar su undécima vuelta al mundo.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        {
+          "titulo": "Expedición de Magallanes y Elcano · Wikipedia",
+          "url": "https://es.wikipedia.org/wiki/Expedición_de_Magallanes_y_Elcano"
+        }
+      ]
+    },
+    {
+      "dia": 3,
+      "mes": 9,
+      "anio": 1955,
+      "titulo": "Se inaugura el estadio Ramón de Carranza",
+      "texto": "El 3 de septiembre de 1955 se inauguró el estadio Ramón de Carranza con un partido entre el Cádiz CF y el FC Barcelona que terminó con victoria catalana por 0-4.",
+      "ambito": "provincia",
+      "seccion": "cadiz-cf",
+      "fuentes": [
+        { "titulo": "Cádiz Club de Fútbol · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cádiz_Club_de_Fútbol" }
+      ]
+    },
+    {
+      "dia": 5,
+      "mes": 9,
+      "anio": 2007,
+      "titulo": "Se hunde el pesquero «Nuevo Pepita Aurora»",
+      "texto": "El 5 de septiembre de 2007 se hundió el pesquero «Nuevo Pepita Aurora», un accidente que se cobró varias vidas y marcó a la localidad de Barbate.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [{ "titulo": "Barbate · Wikipedia", "url": "https://es.wikipedia.org/wiki/Barbate" }]
+    },
+    {
+      "dia": 6,
+      "mes": 9,
+      "anio": 1522,
+      "titulo": "La nao Victoria completa la primera circunnavegación",
+      "texto": "El 6 de septiembre de 1522 la nao Victoria, única nave que quedaba de la expedición de Magallanes y Elcano, retornó a Sanlúcar de Barrameda y se convirtió en la primera embarcación de la historia en dar la vuelta al mundo.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        {
+          "titulo": "Expedición de Magallanes y Elcano · Wikipedia",
+          "url": "https://es.wikipedia.org/wiki/Expedición_de_Magallanes_y_Elcano"
+        }
+      ]
+    },
+    {
+      "dia": 10,
+      "mes": 9,
+      "anio": 1910,
+      "titulo": "Se funda el Cádiz Club de Fútbol",
+      "texto": "El Cádiz Club de Fútbol fue fundado el 10 de septiembre de 1910 en la ciudad de Cádiz.",
+      "ambito": "provincia",
+      "seccion": "cadiz-cf",
+      "fuentes": [
+        { "titulo": "Cádiz Club de Fútbol · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cádiz_Club_de_Fútbol" }
+      ]
+    },
+    {
+      "dia": 18,
+      "mes": 9,
+      "anio": 1868,
+      "titulo": "Topete se subleva en Cádiz",
+      "texto": "El 18 de septiembre de 1868 el almirante Juan Bautista Topete se sublevó al frente de la escuadra en Cádiz. Al día siguiente se leyó el manifiesto del pronunciamiento, que acababa con el grito «¡Viva España con honra!».",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        { "titulo": "Revolución de 1868 · Wikipedia", "url": "https://es.wikipedia.org/wiki/Revolución_de_1868" }
+      ]
+    },
+    {
+      "dia": 20,
+      "mes": 9,
+      "anio": 1519,
+      "titulo": "Magallanes zarpa de Sanlúcar de Barrameda",
+      "texto": "Las cinco naves de la expedición de Fernando de Magallanes partieron definitivamente de Sanlúcar de Barrameda el 20 de septiembre de 1519, rumbo a la búsqueda de una ruta occidental hacia las islas de las especias.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        {
+          "titulo": "Expedición de Magallanes y Elcano · Wikipedia",
+          "url": "https://es.wikipedia.org/wiki/Expedición_de_Magallanes_y_Elcano"
+        }
+      ]
+    },
+    {
+      "dia": 22,
+      "mes": 9,
+      "anio": 1264,
+      "titulo": "Alfonso X conquista Medina Sidonia",
+      "texto": "Alfonso X el Sabio conquistó Medina Sidonia el 22 de septiembre de 1264. La ciudad pasó a ocupar la línea fronteriza contra el Reino nazarí de Granada.",
+      "ambito": "janda",
+      "seccion": "medina-sidonia",
+      "fuentes": [{ "titulo": "Medina Sidonia · Wikipedia", "url": "https://es.wikipedia.org/wiki/Medina_Sidonia" }]
+    },
+    {
+      "dia": 24,
+      "mes": 9,
+      "anio": 1810,
+      "titulo": "Las Cortes se instalan en la Isla de León",
+      "texto": "El 24 de septiembre de 1810 los diputados de las Cortes Generales y Extraordinarias se reunieron por primera vez en el Ayuntamiento de la Real Villa de la Isla de León, hoy San Fernando, y proclamaron la soberanía de las Cortes.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        { "titulo": "San Fernando (Cádiz) · Wikipedia", "url": "https://es.wikipedia.org/wiki/San_Fernando_(Cádiz)" },
+        { "titulo": "Cortes de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cortes_de_Cádiz" }
+      ]
+    },
+    {
+      "dia": 10,
+      "mes": 10,
+      "anio": 2015,
+      "titulo": "Primer Día Mundial del Lomo en Manteca",
+      "texto": "El 10 de octubre de 2015 se celebró en Vejer de la Frontera el primer día mundial del lomo en manteca, uno de los productos más característicos del municipio.",
+      "ambito": "janda",
+      "seccion": "vejer",
+      "fuentes": [
+        { "titulo": "Vejer de la Frontera · Wikipedia", "url": "https://es.wikipedia.org/wiki/Vejer_de_la_Frontera" }
+      ]
+    },
+    {
+      "dia": 21,
+      "mes": 10,
+      "anio": 1805,
+      "titulo": "Batalla de Trafalgar",
+      "texto": "La batalla de Trafalgar se libró el 21 de octubre de 1805 frente al cabo Trafalgar, en Los Caños de Meca, en el actual término de Barbate. La escuadra inglesa de Nelson derrotó a la española, aliada de la francesa y mandada por Villeneuve.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [
+        { "titulo": "Batalla de Trafalgar · Wikipedia", "url": "https://es.wikipedia.org/wiki/Batalla_de_Trafalgar" },
+        { "titulo": "Vejer de la Frontera · Wikipedia", "url": "https://es.wikipedia.org/wiki/Vejer_de_la_Frontera" }
+      ]
+    },
+    {
+      "dia": 1,
+      "mes": 11,
+      "anio": 1755,
+      "titulo": "El terremoto de Lisboa llega a la costa gaditana",
+      "texto": "El 1 de noviembre de 1755 el terremoto de Lisboa hizo que el mar invadiera tres veces el Barrio de la Viña de Cádiz, donde murieron ahogadas quince personas, y causó la destrucción parcial de la Torre de Castilnovo de Conil de la Frontera.",
+      "ambito": "provincia",
+      "seccion": "conil",
+      "fuentes": [
+        {
+          "titulo": "Terremoto de Lisboa de 1755 · Wikipedia",
+          "url": "https://es.wikipedia.org/wiki/Terremoto_de_Lisboa_de_1755"
+        }
+      ]
+    },
+    {
+      "dia": 13,
+      "mes": 11,
+      "anio": 2001,
+      "titulo": "El casco histórico de Medina Sidonia, bien de interés cultural",
+      "texto": "El 13 de noviembre de 2001 el casco histórico de Medina Sidonia fue declarado bien de interés cultural.",
+      "ambito": "janda",
+      "seccion": "medina-sidonia",
+      "fuentes": [{ "titulo": "Medina Sidonia · Wikipedia", "url": "https://es.wikipedia.org/wiki/Medina_Sidonia" }]
+    },
+    {
+      "dia": 8,
+      "mes": 12,
+      "anio": 1960,
+      "titulo": "Desaparece el pesquero «Joven Alonso»",
+      "texto": "El 8 de diciembre de 1960 el pesquero «Joven Alonso» desapareció con sus 39 tripulantes, una de las mayores tragedias marítimas vividas por Barbate.",
+      "ambito": "janda",
+      "seccion": "barbate",
+      "fuentes": [{ "titulo": "Barbate · Wikipedia", "url": "https://es.wikipedia.org/wiki/Barbate" }]
+    },
+    {
+      "dia": 15,
+      "mes": 2,
+      "anio": 1977,
+      "titulo": "Primer carnaval en libertad",
+      "texto": "El 15 de febrero de 1977 arrancó el primer carnaval democrático de Cádiz, con el coro Los dedócratas como hito de la transición.",
+      "ambito": "provincia",
+      "seccion": "coac",
+      "fuentes": [
+        { "titulo": "Carnaval de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Carnaval_de_Cádiz" }
+      ]
+    },
+    {
+      "dia": 20,
+      "mes": 2,
+      "anio": 1811,
+      "titulo": "Las Cortes se trasladan a Cádiz",
+      "texto": "El 20 de febrero de 1811 las Cortes abandonaron el teatro cómico de la Isla de León y se trasladaron a Cádiz, donde se promulgaría la Constitución de 1812.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        { "titulo": "San Fernando (Cádiz) · Wikipedia", "url": "https://es.wikipedia.org/wiki/San_Fernando_(Cádiz)" }
+      ]
+    },
+    {
+      "dia": 20,
+      "mes": 2,
+      "anio": 1816,
+      "titulo": "Un bando municipal prohíbe los carnavales",
+      "texto": "El bando municipal del 20 de febrero de 1816 prohíbe de manera total la celebración de las fiestas carnavalescas en Cádiz. La medida no tuvo ningún éxito.",
+      "ambito": "provincia",
+      "seccion": "coac",
+      "fuentes": [
+        { "titulo": "Carnaval de Cádiz · Wikipedia", "url": "https://es.wikipedia.org/wiki/Carnaval_de_Cádiz" }
+      ]
+    },
+    {
+      "dia": 20,
+      "mes": 2,
+      "anio": 1817,
+      "titulo": "Se abolieron los privilegios de los duques sobre las almadrabas",
+      "texto": "La Real Orden de 20 de febrero de 1817 abolió de forma definitiva los privilegios de la Casa de Medina Sidonia sobre las almadrabas, la pesca tradicional del atún que los duques explotaban en Zahara de los Atunes y que sigue viva en Barbate.",
+      "ambito": "janda",
+      "seccion": "zahara",
+      "fuentes": [
+        { "titulo": "Almadraba · Wikipedia", "url": "https://es.wikipedia.org/wiki/Almadraba" },
+        { "titulo": "Zahara de los Atunes · Wikipedia", "url": "https://es.wikipedia.org/wiki/Zahara_de_los_Atunes" }
+      ]
+    },
+    {
+      "dia": 19,
+      "mes": 3,
+      "anio": 1812,
+      "titulo": "Se promulga la Constitución de Cádiz",
+      "texto": "La Constitución Política de la Monarquía Española, conocida como la Pepa, fue promulgada el 19 de marzo de 1812 por las Cortes reunidas en Cádiz.",
+      "ambito": "provincia",
+      "seccion": null,
+      "fuentes": [
+        {
+          "titulo": "Constitución española de 1812 · Wikipedia",
+          "url": "https://es.wikipedia.org/wiki/Constitución_española_de_1812"
+        },
+        { "titulo": "San Fernando (Cádiz) · Wikipedia", "url": "https://es.wikipedia.org/wiki/San_Fernando_(Cádiz)" }
+      ]
+    },
+    {
+      "dia": 21,
+      "mes": 4,
+      "anio": 1985,
+      "titulo": "El Cádiz CF asciende a Primera División",
+      "texto": "El 21 de abril de 1985 el Cádiz se proclamó matemáticamente ascendido a Primera División a falta de cuatro jornadas. En la celebración, una bengala lanzada desde la preferencia causó la muerte de un aficionado.",
+      "ambito": "provincia",
+      "seccion": "cadiz-cf",
+      "fuentes": [
+        { "titulo": "Cádiz Club de Fútbol · Wikipedia", "url": "https://es.wikipedia.org/wiki/Cádiz_Club_de_Fútbol" }
+      ]
+    }
+  ]
+}

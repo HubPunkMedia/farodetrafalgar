@@ -54,5 +54,8 @@ const fechaCapitalizada = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(
         </a>
       ))
     }
+    <a href="/efemerides/" aria-current={Astro.url.pathname.startsWith('/efemerides') ? 'page' : undefined}>
+      {UI.ephemerides}
+    </a>
   </nav>
 </header>

@@ -1,0 +1,40 @@
+---
+import { sectionPath } from '../lib/articles';
+import { fechaISO, fechaTexto, lugarTexto, type Efemeride } from '../lib/efemerides';
+import { UI } from '../ui';
+
+interface Props {
+  entrada: Efemeride;
+  hoy?: boolean;
+}
+
+const { entrada, hoy = false } = Astro.props;
+---
+
+<li class="efemeride">
+  <p class="meta">
+    {hoy && <span class="efemeride-hoy">{UI.ephemeridesTodayBadge}</span>}
+    <time datetime={fechaISO(entrada)}>{fechaTexto(entrada)}</time>
+    <span aria-hidden="true"> · </span>
+    {
+      entrada.seccion ? (
+        <a href={sectionPath(entrada.seccion)}>{lugarTexto(entrada)}</a>
+      ) : (
+        <span>{lugarTexto(entrada)}</span>
+      )
+    }
+  </p>
+  <h3>{entrada.titulo}</h3>
+  <p class="efemeride-texto">{entrada.texto}</p>
+  <p class="efemeride-fuentes">
+    <span>{UI.sources}: </span>
+    {
+      entrada.fuentes.map((fuente, indice) => (
+        <>
+          {indice > 0 && <span aria-hidden="true"> · </span>}
+          <a href={fuente.url} rel="noopener noreferrer">{fuente.titulo}</a>
+        </>
+      ))
+    }
+  </p>
+</li>

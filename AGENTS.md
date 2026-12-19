@@ -15,6 +15,7 @@ Periódico digital de la comarca de La Janda (Cádiz). Astro SSG, un solo idioma
 - `src/content/articles/*.md` — noticias. Reglas en `EDITORIAL.md`.
 - `NOTICIAS_IDEAS.md` — ideas propuestas por el usuario; la automatización toma la primera pendiente.
 - `src/data/cabeceras.json`, `src/lib/cabeceras.ts`, `src/lib/temas.ts` — cabecera personalizable por fechas.
+- `src/data/efemerides.json`, `src/lib/efemerides.ts`, `src/pages/efemerides.astro` — efemérides fijas de La Janda y Cádiz, con fuente cada una; bloque «tal día como hoy» en portada.
 - `src/components/Masthead.astro` y `src/components/Ornamento.astro` — cabecera, adornos y navegación.
 - `public/brand/faro-og.jpg` — imagen por defecto para redes.
 - `scripts/prepare-images.mjs` — PNG→JPG con pngjs + jpeg-js.
