@@ -16,4 +16,6 @@ siempre. No borres ni reordenes el resto.
 
 ## Pendientes
 
+- [ ] Túnel bajo el Estrecho de Gibraltar hacia Marruecos (https://www.elindependiente.com/espana/2025/12/17/tunel-espana-marruecos-estrecho-viable-tecnicamente/)
+
 ## Usadas
